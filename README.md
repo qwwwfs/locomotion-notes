@@ -22,3 +22,13 @@ A low one-step error can coexist with poor long rollouts. If errors grow under r
 ## Scope
 
 This is a proposed evaluation protocol for an Isaac Lab experiment. It contains no training assets or claims of improved performance. The underlying algorithms and simulation framework are prior work.
+
+## Reading the results
+
+| Observation | Next check |
+| --- | --- |
+| Both the model and the persistence baseline score well at one step | Compare longer horizons to see whether the model predicts more than small inter-frame changes. |
+| Recorded rollouts drift at resets | Check episode boundaries and whether the final observation was replaced by the next initial state. |
+| Open-loop predictions stay accurate but closed-loop return falls | Compare action scaling, observation normalization and the state distribution across policies. |
+
+Record the horizon, physical unit and number of valid windows with each error estimate. A longer horizon can silently exclude short episodes and change the evaluation population.
